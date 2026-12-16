@@ -17,7 +17,9 @@
     "service:uninstall": "node scripts/service.mjs uninstall",
     "service:restart": "node scripts/service.mjs restart",
     "service:status": "node scripts/service.mjs status",
-    "service:logs": "node scripts/service.mjs logs"
+    "service:logs": "node scripts/service.mjs logs",
+    "service:stop": "node scripts/service.mjs stop",
+    "service:start": "node scripts/service.mjs start"
   },
   "dependencies": {
     "express": "^5.1.0",

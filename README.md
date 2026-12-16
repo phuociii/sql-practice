@@ -54,12 +54,16 @@ Các lệnh khác:
 | Lệnh | Việc |
 |---|---|
 | `npm run service:status` | Xem web và SQL Server có đang chạy không |
+| `npm run service:stop` | Tạm dừng web (tự bật lại ở lần đăng nhập máy sau) |
+| `npm run service:start` | Bật lại sau khi tạm dừng |
 | `npm run service:restart` | Khởi động lại server |
 | `npm run service:logs` | Xem log khi có lỗi |
 | `npm run service:install` | Chạy lại sau mỗi lần tải code mới (build lại giao diện) |
 | `npm run service:uninstall` | Gỡ dịch vụ (đề và bài làm vẫn còn) |
 
 Thêm đề bằng skill hoặc trang Soạn đề không cần khởi động lại: server đọc đề mới ngay.
+
+Phần tốn tài nguyên là SQL Server (khoảng 1,5–2 GB RAM), còn web chỉ khoảng 60 MB. Khi không dùng lâu: `docker stop sql-practice-db` hoặc thoát hẳn OrbStack/Docker Desktop; dùng lại thì `npm run db:up`.
 
 ## Cách dùng
 

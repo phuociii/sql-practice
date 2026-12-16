@@ -2,6 +2,8 @@
 // Cài Luyện SQL thành dịch vụ chạy ngầm trên macOS (launchd): tự bật khi đăng nhập, tự chạy lại nếu lỗi.
 //   npm run service:install     build giao diện, cài và bật dịch vụ (chạy lại lệnh này sau mỗi lần cập nhật code)
 //   npm run service:uninstall   tắt và gỡ dịch vụ
+//   npm run service:stop        tạm dừng (đến khi chạy service:start hoặc đăng nhập lại máy)
+//   npm run service:start       bật lại sau khi tạm dừng
 //   npm run service:status      xem dịch vụ có đang chạy không
 //   npm run service:logs        xem log
 // Thêm --dry-run để chỉ in ra file cấu hình, không cài.
@@ -151,6 +153,24 @@ if (cmd === 'install') {
   stopService();
   fs.rmSync(PLIST, { force: true });
   console.log('Đã tắt và gỡ dịch vụ Luyện SQL. Bài làm và đề vẫn còn nguyên trong thư mục data/.');
+} else if (cmd === 'stop') {
+  if (!fs.existsSync(PLIST)) {
+    console.error('Dịch vụ chưa được cài.');
+    process.exit(1);
+  }
+  stopService();
+  console.log('Đã tạm dừng web. Bật lại: npm run service:start (lần đăng nhập máy sau cũng tự bật lại).');
+  console.log('Muốn dừng cả SQL Server: docker stop sql-practice-db (hoặc thoát hẳn OrbStack/Docker Desktop).');
+} else if (cmd === 'start') {
+  if (!fs.existsSync(PLIST)) {
+    console.error('Dịch vụ chưa được cài. Chạy: npm run service:install');
+    process.exit(1);
+  }
+  stopService();
+  launchctl('bootstrap', domain, PLIST);
+  const h = await waitHealthy();
+  console.log(h ? `Đã bật web ở ${URL}` : 'Đã bật nhưng server chưa trả lời. Xem: npm run service:logs');
+  if (h && !h.db) console.log('SQL Server chưa chạy: mở OrbStack/Docker Desktop rồi chạy npm run db:up.');
 } else if (cmd === 'restart') {
   try {
     launchctl('kickstart', '-k', `${domain}/${LABEL}`);
