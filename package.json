@@ -5,7 +5,7 @@
   "description": "Trang luyện SQL (SQL Server) chạy trên máy: một bên đề, một bên soạn SQL, thực thi, chấm và nộp bài.",
   "type": "module",
   "scripts": {
-    "db:up": "docker compose up -d",
+    "db:up": "docker start sql-practice-db 2>/dev/null || docker compose up -d",
     "db:down": "docker compose down",
     "dev": "concurrently -n api,web -c blue,magenta \"node --watch server/index.js\" \"vite\"",
     "build": "vite build",
@@ -19,7 +19,8 @@
     "service:status": "node scripts/service.mjs status",
     "service:logs": "node scripts/service.mjs logs",
     "service:stop": "node scripts/service.mjs stop",
-    "service:start": "node scripts/service.mjs start"
+    "service:start": "node scripts/service.mjs start",
+    "db:stop": "docker stop sql-practice-db"
   },
   "dependencies": {
     "express": "^5.1.0",

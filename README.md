@@ -63,7 +63,7 @@ Các lệnh khác:
 
 Thêm đề bằng skill hoặc trang Soạn đề không cần khởi động lại: server đọc đề mới ngay.
 
-Phần tốn tài nguyên là SQL Server (khoảng 1,5–2 GB RAM), còn web chỉ khoảng 60 MB. Khi không dùng lâu: `docker stop sql-practice-db` hoặc thoát hẳn OrbStack/Docker Desktop; dùng lại thì `npm run db:up`.
+Phần tốn tài nguyên là SQL Server (khoảng 1,5–2 GB RAM), còn web chỉ khoảng 60 MB. Khi không dùng lâu: `npm run db:stop` hoặc thoát hẳn OrbStack/Docker Desktop; dùng lại thì `npm run db:up`.
 
 ## Cách dùng
 

@@ -1,3 +1,5 @@
+name: sql-practice
+
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
