@@ -1,0 +1,13 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    # SQL Server chỉ có bản x86-64. Trên Mac chip Apple, Docker Desktop/OrbStack chạy nó qua Rosetta.
+    platform: linux/amd64
+    container_name: sql-practice-db
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:-SqlPractice#2026}
+    ports:
+      - "${DB_PORT:-1433}:1433"
+    restart: unless-stopped

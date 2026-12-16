@@ -1,0 +1,110 @@
+{
+  "id": "qlbh",
+  "title": "Quản lý bán hàng (QLBH)",
+  "dbName": "QLBH",
+  "order": 1,
+  "description": "Cơ sở dữ liệu quản lý bán hàng gồm có các quan hệ sau:\n\n**KHACHHANG** (__MAKH__, HOTEN, DCHI, SODT, NGSINH, DOANHSO, NGDK)\n*Tân từ:* Quan hệ khách hàng lưu thông tin của khách hàng thành viên gồm các thuộc tính: mã khách hàng, họ tên, địa chỉ, số điện thoại, ngày sinh, doanh số (tổng trị giá các hóa đơn của khách hàng) và ngày đăng ký thành viên.\n\n**NHANVIEN** (__MANV__, HOTEN, SODT, NGVL)\n*Tân từ:* Mỗi nhân viên bán hàng có mã nhân viên riêng, họ tên, số điện thoại liên lạc và ngày vào làm.\n\n**SANPHAM** (__MASP__, TENSP, DVT, NUOCSX, GIA)\n*Tân từ:* Mỗi sản phẩm có một mã số, tên gọi, đơn vị tính, nước sản xuất và giá bán.\n\n**HOADON** (__SOHD__, NGHD, MAKH, MANV, TRIGIA)\n*Tân từ:* Mỗi hóa đơn có số hóa đơn, ngày mua hàng, khách hàng mua (MAKH), nhân viên bán (MANV) và trị giá hóa đơn.\n\n**CTHD** (__SOHD__, __MASP__, SL)\n*Tân từ:* Chi tiết hóa đơn cho biết mỗi hóa đơn mua những sản phẩm nào với số lượng bao nhiêu.",
+  "setupSql": "CREATE TABLE KHACHHANG (\n    MAKH    CHAR(4) PRIMARY KEY,\n    HOTEN   VARCHAR(40),\n    DCHI    VARCHAR(50),\n    SODT    VARCHAR(20),\n    NGSINH  SMALLDATETIME,\n    DOANHSO MONEY,\n    NGDK    SMALLDATETIME\n);\nCREATE TABLE NHANVIEN (\n    MANV    CHAR(4) PRIMARY KEY,\n    HOTEN   VARCHAR(40),\n    SODT    VARCHAR(20),\n    NGVL    SMALLDATETIME\n);\nCREATE TABLE SANPHAM (\n    MASP    CHAR(4) PRIMARY KEY,\n    TENSP   VARCHAR(40),\n    DVT     VARCHAR(20),\n    NUOCSX  VARCHAR(40),\n    GIA     MONEY\n);\nCREATE TABLE HOADON (\n    SOHD    INT PRIMARY KEY,\n    NGHD    SMALLDATETIME,\n    MAKH    CHAR(4) FOREIGN KEY REFERENCES KHACHHANG(MAKH),\n    MANV    CHAR(4) FOREIGN KEY REFERENCES NHANVIEN(MANV),\n    TRIGIA  MONEY\n);\nCREATE TABLE CTHD (\n    SOHD    INT FOREIGN KEY REFERENCES HOADON(SOHD),\n    MASP    CHAR(4) FOREIGN KEY REFERENCES SANPHAM(MASP),\n    SL      INT,\n    PRIMARY KEY (SOHD, MASP)\n);\nGO\n\nINSERT INTO NHANVIEN VALUES\n('NV01', 'Nguyen Minh Khoa', '0912345601', '20060413'),\n('NV02', 'Tran Thu Ha',      '0987654302', '20060421'),\n('NV03', 'Le Quoc Bao',      '0903456703', '20060427'),\n('NV04', 'Pham Ngoc Anh',    '0934567804', '20070110');\n\nINSERT INTO KHACHHANG (MAKH, HOTEN, DCHI, SODT, NGSINH, DOANHSO, NGDK) VALUES\n('KH01', 'Nguyen Van An',    '12 Le Loi, Q1, TpHCM',          '0901111001', '19800315', 0, '20060722'),\n('KH02', 'Tran Thi Binh',    '45 Hai Ba Trung, Q3, TpHCM',    '0902222002', '19750603', 0, '20060730'),\n('KH03', 'Le Hoang Cuong',   '78 Nguyen Trai, Q5, TpHCM',     '0903333003', '19901120', 0, '20060805'),\n('KH04', 'Pham Thu Dung',    '9 Vo Van Tan, Q3, TpHCM',       '0904444004', '19650912', 0, '20061002'),\n('KH05', 'Hoang Gia Huy',    '210 Cach Mang Thang 8, Q10',    '0905555005', '19880228', 0, '20061028'),\n('KH06', 'Vo Thanh Lam',     '33 Phan Xich Long, Phu Nhuan', '0906666006', '19830717', 0, '20061124'),\n('KH07', 'Dang My Linh',     '5 Tran Hung Dao, Q1, TpHCM',    '0907777007', '19921005', 0, '20061201'),\n('KH08', 'Bui Quang Minh',   '61 Ly Thuong Kiet, Q11',        '0908888008', '19790130', 0, '20070103');\n\nINSERT INTO SANPHAM VALUES\n('BC01', 'But chi',              'cay',    'Singapore',  3000),\n('BC02', 'But chi',              'cay',    'Viet Nam',   2500),\n('BC03', 'But chi mau',          'hop',    'Trung Quoc', 45000),\n('BB01', 'But bi',               'cay',    'Viet Nam',   5000),\n('BB02', 'But bi',               'cay',    'Trung Quoc', 7000),\n('BB03', 'But bi',               'hop',    'Thai Lan',   100000),\n('TV01', 'Tap 100 trang',        'quyen',  'Trung Quoc', 2500),\n('TV02', 'Tap 200 trang',        'quyen',  'Viet Nam',   4500),\n('TV03', 'Tap 100 trang',        'chuc',   'Viet Nam',   23000),\n('ST01', 'So tay 500 trang',     'quyen',  'Trung Quoc', 40000),\n('ST02', 'So tay loai 1',        'quyen',  'Viet Nam',   55000),\n('ST03', 'So tay loai 2',        'quyen',  'Thai Lan',   51000),\n('GB01', 'Giay but',             'ram',    'Thai Lan',   85000);\n\nINSERT INTO HOADON (SOHD, NGHD, MAKH, MANV) VALUES\n(1001, '20060723', 'KH01', 'NV01'),\n(1002, '20060812', 'KH01', 'NV02'),\n(1003, '20060823', 'KH02', 'NV01'),\n(1004, '20060901', 'KH03', 'NV01'),\n(1005, '20061020', 'KH04', 'NV02'),\n(1006, '20061016', 'KH01', 'NV01'),\n(1007, '20061028', 'KH05', 'NV03'),\n(1008, '20061128', 'KH06', 'NV01'),\n(1009, '20061228', 'KH02', 'NV03'),\n(1010, '20070101', 'KH07', 'NV02'),\n(1011, '20070101', 'KH03', 'NV03'),\n(1012, '20070102', 'KH06', 'NV01'),\n(1013, '20070105', 'KH08', 'NV02');\n\nINSERT INTO CTHD VALUES\n(1001, 'TV02', 10), (1001, 'ST01', 5), (1001, 'BC01', 5), (1001, 'BB01', 10),\n(1002, 'BC02', 20), (1002, 'BB01', 10), (1002, 'BB02', 8),\n(1003, 'BB03', 10),\n(1004, 'TV01', 20), (1004, 'TV02', 10), (1004, 'ST02', 5),\n(1005, 'TV03', 50), (1005, 'BB02', 4),\n(1006, 'BB01', 6),  (1006, 'BB02', 6),  (1006, 'ST03', 2),\n(1007, 'ST01', 10),\n(1008, 'ST02', 5),  (1008, 'GB01', 3),\n(1009, 'BC03', 2),  (1009, 'TV01', 30),\n(1010, 'BB01', 15), (1010, 'BB02', 15), (1010, 'TV02', 20),\n(1011, 'ST03', 4),\n(1012, 'GB01', 1),  (1012, 'BB03', 3),\n(1013, 'BC01', 12);\nGO\n\n-- Tính trị giá hóa đơn và doanh số khách hàng từ chi tiết hóa đơn\nUPDATE HOADON SET TRIGIA = (\n    SELECT SUM(C.SL * S.GIA) FROM CTHD C JOIN SANPHAM S ON S.MASP = C.MASP WHERE C.SOHD = HOADON.SOHD\n);\nUPDATE KHACHHANG SET DOANHSO = ISNULL((SELECT SUM(TRIGIA) FROM HOADON WHERE HOADON.MAKH = KHACHHANG.MAKH), 0);\n",
+  "testcases": [
+    {
+      "id": "t-them",
+      "name": "Thêm hóa đơn và sản phẩm",
+      "sql": "INSERT INTO NHANVIEN VALUES ('NV05', 'Do Hai Yen', '0911222333', '20070201');\nINSERT INTO SANPHAM VALUES\n('BC04', 'But chi 2B',     'cay',   'Trung Quoc', 3500),\n('TV04', 'Tap 96 trang',   'quyen', 'Thai Lan',   6000),\n('GB02', 'Giay A4',        'ram',   'Viet Nam',   65000);\nINSERT INTO HOADON (SOHD, NGHD, MAKH, MANV, TRIGIA) VALUES\n(1014, '20070102', 'KH04', 'NV05', 170000),\n(1015, '20070103', 'KH05', 'NV04', 25000),\n(1016, '20061231', 'KH01', 'NV02', 7000);\nINSERT INTO CTHD VALUES\n(1014, 'BB01', 20), (1014, 'BB02', 10),\n(1015, 'BB01', 5),\n(1016, 'BB02', 1);"
+    },
+    {
+      "id": "t-doi",
+      "name": "Xóa hóa đơn, đổi nước sản xuất",
+      "sql": "DELETE FROM CTHD WHERE SOHD IN (1006, 1010);\nDELETE FROM HOADON WHERE SOHD IN (1006, 1010);\nUPDATE SANPHAM SET NUOCSX = 'Thai Lan' WHERE MASP IN ('BC01', 'TV01');\nINSERT INTO HOADON (SOHD, NGHD, MAKH, MANV, TRIGIA) VALUES (1017, '20070101', 'KH08', 'NV04', 999000);\nINSERT INTO CTHD VALUES (1017, 'BB02', 50), (1017, 'BB01', 50);"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tao-schema",
+      "title": "Tạo schema",
+      "points": 2,
+      "type": "schema",
+      "startFrom": "empty",
+      "orderMatters": false,
+      "content": "Tạo các quan hệ và khai báo các khóa chính, khóa ngoại của quan hệ (theo mô tả cơ sở dữ liệu bên dưới, kiểu dữ liệu xem ở thẻ **Lược đồ**).",
+      "starterSql": "",
+      "answerSql": "CREATE TABLE KHACHHANG (\n    MAKH    CHAR(4) PRIMARY KEY,\n    HOTEN   VARCHAR(40),\n    DCHI    VARCHAR(50),\n    SODT    VARCHAR(20),\n    NGSINH  SMALLDATETIME,\n    DOANHSO MONEY,\n    NGDK    SMALLDATETIME\n);\nCREATE TABLE NHANVIEN (\n    MANV    CHAR(4) PRIMARY KEY,\n    HOTEN   VARCHAR(40),\n    SODT    VARCHAR(20),\n    NGVL    SMALLDATETIME\n);\nCREATE TABLE SANPHAM (\n    MASP    CHAR(4) PRIMARY KEY,\n    TENSP   VARCHAR(40),\n    DVT     VARCHAR(20),\n    NUOCSX  VARCHAR(40),\n    GIA     MONEY\n);\nCREATE TABLE HOADON (\n    SOHD    INT PRIMARY KEY,\n    NGHD    SMALLDATETIME,\n    MAKH    CHAR(4) FOREIGN KEY REFERENCES KHACHHANG(MAKH),\n    MANV    CHAR(4) FOREIGN KEY REFERENCES NHANVIEN(MANV),\n    TRIGIA  MONEY\n);\nCREATE TABLE CTHD (\n    SOHD    INT FOREIGN KEY REFERENCES HOADON(SOHD),\n    MASP    CHAR(4) FOREIGN KEY REFERENCES SANPHAM(MASP),\n    SL      INT,\n    PRIMARY KEY (SOHD, MASP)\n);"
+    },
+    {
+      "id": "them-ghichu",
+      "title": "Thêm thuộc tính GHICHU",
+      "points": 1,
+      "type": "schema",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "Thêm vào quan hệ **SANPHAM** thuộc tính **GHICHU** có kiểu dữ liệu varchar(20).",
+      "starterSql": "",
+      "answerSql": "ALTER TABLE SANPHAM ADD GHICHU VARCHAR(20);"
+    },
+    {
+      "id": "sp-trung-quoc",
+      "title": "Sản phẩm Trung Quốc",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "In ra danh sách các sản phẩm (**MASP**, **TENSP**) do \"Trung Quoc\" sản xuất.",
+      "starterSql": "",
+      "answerSql": "SELECT MASP, TENSP\nFROM SANPHAM\nWHERE NUOCSX = 'Trung Quoc';"
+    },
+    {
+      "id": "sp-cay-quyen",
+      "title": "Sản phẩm tính theo cây, quyển",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "In ra danh sách các sản phẩm (**MASP**, **TENSP**) có đơn vị tính là \"cay\" hoặc \"quyen\".",
+      "starterSql": "",
+      "answerSql": "SELECT MASP, TENSP\nFROM SANPHAM\nWHERE DVT IN ('cay', 'quyen');"
+    },
+    {
+      "id": "hd-dau-nam",
+      "title": "Hóa đơn ngày 1/1 và 2/1/2007",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "In ra số hóa đơn (**SOHD**) và trị giá (**TRIGIA**) của các hóa đơn bán ra trong ngày 1/1/2007 và ngày 2/1/2007.",
+      "starterSql": "",
+      "answerSql": "SELECT SOHD, TRIGIA\nFROM HOADON\nWHERE NGHD IN ('20070101', '20070102');"
+    },
+    {
+      "id": "hd-bb01-bb02",
+      "title": "Hóa đơn mua cả BB01 và BB02",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "Tìm các số hóa đơn (**SOHD**) đã mua **cả hai** sản phẩm có mã số \"BB01\" và \"BB02\".",
+      "starterSql": "",
+      "answerSql": "SELECT SOHD FROM CTHD WHERE MASP = 'BB01'\nINTERSECT\nSELECT SOHD FROM CTHD WHERE MASP = 'BB02';"
+    },
+    {
+      "id": "doanh-so-nv",
+      "title": "Doanh số theo nhân viên",
+      "points": 2,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": true,
+      "content": "Với từng nhân viên, in ra **MANV**, **HOTEN** và tổng trị giá các hóa đơn nhân viên đó đã lập, đặt tên cột là **TONGTRIGIA**. Nhân viên chưa lập hóa đơn nào có TONGTRIGIA bằng 0. Sắp xếp giảm dần theo TONGTRIGIA, nếu bằng nhau thì tăng dần theo MANV.",
+      "starterSql": "",
+      "answerSql": "SELECT NV.MANV, NV.HOTEN, ISNULL(SUM(HD.TRIGIA), 0) AS TONGTRIGIA\nFROM NHANVIEN NV\nLEFT JOIN HOADON HD ON HD.MANV = NV.MANV\nGROUP BY NV.MANV, NV.HOTEN\nORDER BY TONGTRIGIA DESC, NV.MANV;"
+    },
+    {
+      "id": "tang-gia-thai-lan",
+      "title": "Tăng giá sản phẩm Thái Lan",
+      "points": 1,
+      "type": "data",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "Cập nhật giá **tăng 5%** đối với những sản phẩm do \"Thai Lan\" sản xuất.",
+      "starterSql": "",
+      "answerSql": "UPDATE SANPHAM\nSET GIA = GIA * 1.05\nWHERE NUOCSX = 'Thai Lan';"
+    }
+  ]
+}
