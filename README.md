@@ -63,6 +63,25 @@ Vào **Soạn đề**, rồi tạo đề mới hoặc sửa đề có sẵn. M�
 
 Bấm **Kiểm tra đề** để chạy thử toàn bộ đáp án trên mọi bộ test trước khi lưu. Đề được lưu thành file JSON trong `data/sets/`, nên có thể chép sang máy khác. Bài nộp nằm trong `data/submissions/`.
 
+## Soạn đề tự động từ file PDF (Claude Code)
+
+Repo có sẵn skill `soan-de` cho Claude Code. Mở Claude Code trong thư mục dự án, gõ `/soan-de` rồi đính kèm (hoặc đưa đường dẫn) file PDF bài tập. Claude sẽ:
+
+1. Đọc lược đồ, dữ liệu và câu hỏi trong PDF.
+2. Viết bản nháp trong `drafts/<id>/`: `setup.sql`, mô tả, đáp án từng câu, bộ test ẩn.
+3. Ghép thành `data/sets/<id>.json` rồi chạy thử mọi đáp án trên SQL Server, sửa cho đến khi hết lỗi.
+4. Báo lại những gì đã tự quyết định (kiểu dữ liệu, dữ liệu thêm, câu bỏ qua như câu đại số quan hệ).
+
+Có thể dùng trực tiếp các script:
+
+```bash
+npm run build-set -- drafts/<id>                 # ghép bản nháp thành data/sets/<id>.json
+npm run check-set -- data/sets/<id>.json         # kiểm tra đề trên SQL Server
+node scripts/try-answer.mjs data/sets/<id>.json <id-câu> loi-giai.sql   # chấm thử một lời giải
+```
+
+SQL Server phải đang chạy (`npm run db:up`).
+
 ## Cấu hình
 
 Sao chép `.env.example` thành `.env` nếu muốn đổi mật khẩu SQL Server, cổng hoặc thời gian chờ (`USER_TIMEOUT_MS`).

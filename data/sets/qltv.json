@@ -1,0 +1,99 @@
+{
+  "id": "qltv",
+  "title": "Quản lý thư viện (QLTV)",
+  "dbName": "QLTV",
+  "order": 2,
+  "description": "Cơ sở dữ liệu quản lý thư viện gồm có các quan hệ sau:\n\n**DOCGIA** (__MADG__, HOTEN, NGSINH, LOAI)\n*Tân từ:* Mỗi độc giả có mã, họ tên, ngày sinh và loại (SV: sinh viên, GV: giảng viên).\n\n**SACH** (__MASACH__, TENSACH, TACGIA, NAMXB, SOLUONG)\n*Tân từ:* Mỗi đầu sách có mã, tên, tác giả, năm xuất bản và số lượng bản trong kho.\n\n**PHIEUMUON** (__MAPM__, MADG, MASACH, NGMUON, NGTRA)\n*Tân từ:* Mỗi phiếu mượn ghi độc giả (MADG) mượn một đầu sách (MASACH) vào ngày nào và ngày trả (NULL nếu chưa trả).",
+  "setupSql": "CREATE TABLE DOCGIA (\n    MADG    CHAR(5) PRIMARY KEY,\n    HOTEN   VARCHAR(40),\n    NGSINH  SMALLDATETIME,\n    LOAI    CHAR(2)\n);\nCREATE TABLE SACH (\n    MASACH  CHAR(5) PRIMARY KEY,\n    TENSACH VARCHAR(60),\n    TACGIA  VARCHAR(40),\n    NAMXB   INT,\n    SOLUONG INT\n);\nCREATE TABLE PHIEUMUON (\n    MAPM    INT PRIMARY KEY,\n    MADG    CHAR(5) FOREIGN KEY REFERENCES DOCGIA(MADG),\n    MASACH  CHAR(5) FOREIGN KEY REFERENCES SACH(MASACH),\n    NGMUON  SMALLDATETIME,\n    NGTRA   SMALLDATETIME\n);\nGO\n\nINSERT INTO DOCGIA VALUES\n('DG001', 'Nguyen Hoang Nam', '20030312', 'SV'),\n('DG002', 'Tran Mai Anh',     '20020905', 'SV'),\n('DG003', 'Le Van Tuan',      '19800120', 'GV'),\n('DG004', 'Pham Thu Trang',   '20040730', 'SV');\n\nINSERT INTO SACH VALUES\n('S0001', 'Co so du lieu',    'Nguyen An', 2018, 5),\n('S0002', 'Cau truc du lieu', 'Tran Binh', 2020, 3),\n('S0003', 'Mang may tinh',    'Nguyen An', 2015, 2),\n('S0004', 'He dieu hanh',     'Le Cuong',  2021, 4);\n\nINSERT INTO PHIEUMUON VALUES\n(1, 'DG001', 'S0001', '20231001', '20231010'),\n(2, 'DG001', 'S0003', '20231005', NULL),\n(3, 'DG002', 'S0001', '20231007', '20231020'),\n(4, 'DG003', 'S0002', '20231102', NULL),\n(5, 'DG003', 'S0001', '20231103', '20231105');\n",
+  "testcases": [
+    {
+      "id": "t-them",
+      "name": "Thêm độc giả, sách Nguyen An và phiếu mượn",
+      "sql": "INSERT INTO DOCGIA VALUES ('DG005', 'Vo Minh Khang', '19850214', 'GV');\nINSERT INTO SACH VALUES ('S0005', 'Lap trinh Python', 'Nguyen An', 2017, 6);\nINSERT INTO PHIEUMUON VALUES\n(6, 'DG005', 'S0001', '20231201', '20231205'),\n(7, 'DG005', 'S0003', '20231202', '20231210'),\n(8, 'DG005', 'S0005', '20231203', NULL),\n(9, 'DG005', 'S0005', '20231215', NULL),\n(10, 'DG002', 'S0002', '20231204', '20231206');"
+    },
+    {
+      "id": "t-doi",
+      "name": "Trả sách, xóa phiếu, đổi tác giả và năm xuất bản",
+      "sql": "UPDATE PHIEUMUON SET NGTRA = '20231115' WHERE MAPM = 2;\nDELETE FROM PHIEUMUON WHERE MAPM = 3;\nINSERT INTO PHIEUMUON VALUES (11, 'DG004', 'S0004', '20231120', NULL);\nUPDATE SACH SET TACGIA = 'Tran Binh' WHERE MASACH = 'S0003';\nUPDATE SACH SET NAMXB = 2019 WHERE MASACH = 'S0001';"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tao-schema",
+      "title": "Tạo schema",
+      "points": 2,
+      "type": "schema",
+      "startFrom": "empty",
+      "orderMatters": false,
+      "content": "Tạo các quan hệ và khai báo khóa chính, khóa ngoại (kiểu dữ liệu xem ở thẻ **Lược đồ**).",
+      "starterSql": "",
+      "answerSql": "CREATE TABLE DOCGIA (\n    MADG    CHAR(5) PRIMARY KEY,\n    HOTEN   VARCHAR(40),\n    NGSINH  SMALLDATETIME,\n    LOAI    CHAR(2)\n);\nCREATE TABLE SACH (\n    MASACH  CHAR(5) PRIMARY KEY,\n    TENSACH VARCHAR(60),\n    TACGIA  VARCHAR(40),\n    NAMXB   INT,\n    SOLUONG INT\n);\nCREATE TABLE PHIEUMUON (\n    MAPM    INT PRIMARY KEY,\n    MADG    CHAR(5) FOREIGN KEY REFERENCES DOCGIA(MADG),\n    MASACH  CHAR(5) FOREIGN KEY REFERENCES SACH(MASACH),\n    NGMUON  SMALLDATETIME,\n    NGTRA   SMALLDATETIME\n);"
+    },
+    {
+      "id": "check-loai",
+      "title": "Ràng buộc LOAI",
+      "points": 1,
+      "type": "schema",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "Thêm ràng buộc thuộc tính **LOAI** của quan hệ **DOCGIA** chỉ nhận giá trị 'SV' hoặc 'GV'.",
+      "starterSql": "",
+      "answerSql": "ALTER TABLE DOCGIA ADD CONSTRAINT CK_DOCGIA_LOAI CHECK (LOAI IN ('SV', 'GV'));"
+    },
+    {
+      "id": "tang-soluong",
+      "title": "Tăng số lượng sách cũ",
+      "points": 1,
+      "type": "data",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "Tăng **SOLUONG** thêm 2 cho các sách xuất bản trước năm 2019.",
+      "starterSql": "",
+      "answerSql": "UPDATE SACH SET SOLUONG = SOLUONG + 2 WHERE NAMXB < 2019;"
+    },
+    {
+      "id": "sach-nguyen-an",
+      "title": "Sách của Nguyen An",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "In ra **MASACH**, **TENSACH** của các sách do tác giả \"Nguyen An\" viết.",
+      "starterSql": "",
+      "answerSql": "SELECT MASACH, TENSACH\nFROM SACH\nWHERE TACGIA = 'Nguyen An';"
+    },
+    {
+      "id": "dang-muon",
+      "title": "Độc giả đang mượn sách",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "Tìm các độc giả (**MADG**, **HOTEN**) đang mượn sách chưa trả (mỗi độc giả chỉ xuất hiện một lần).",
+      "starterSql": "",
+      "answerSql": "SELECT DISTINCT DG.MADG, DG.HOTEN\nFROM DOCGIA DG JOIN PHIEUMUON PM ON PM.MADG = DG.MADG\nWHERE PM.NGTRA IS NULL;"
+    },
+    {
+      "id": "so-lan-muon",
+      "title": "Số lần mượn mỗi đầu sách",
+      "points": 2,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": true,
+      "content": "Với mỗi đầu sách, in ra **MASACH**, **TENSACH** và số lần được mượn, đặt tên cột là **SOLANMUON** (sách chưa được mượn có SOLANMUON bằng 0). Sắp xếp giảm dần theo SOLANMUON, nếu bằng nhau thì tăng dần theo MASACH.",
+      "starterSql": "",
+      "answerSql": "SELECT S.MASACH, S.TENSACH, COUNT(PM.MAPM) AS SOLANMUON\nFROM SACH S LEFT JOIN PHIEUMUON PM ON PM.MASACH = S.MASACH\nGROUP BY S.MASACH, S.TENSACH\nORDER BY SOLANMUON DESC, S.MASACH;"
+    },
+    {
+      "id": "muon-het-nguyen-an",
+      "title": "Mượn tất cả sách của Nguyen An",
+      "points": 2,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": false,
+      "content": "Tìm các độc giả (**MADG**, **HOTEN**) đã mượn tất cả các đầu sách của tác giả \"Nguyen An\".",
+      "starterSql": "",
+      "answerSql": "SELECT DG.MADG, DG.HOTEN\nFROM DOCGIA DG\nWHERE NOT EXISTS (\n    SELECT * FROM SACH S\n    WHERE S.TACGIA = 'Nguyen An'\n      AND NOT EXISTS (SELECT * FROM PHIEUMUON PM WHERE PM.MADG = DG.MADG AND PM.MASACH = S.MASACH)\n);"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "qltv",
+  "title": "Quản lý thư viện (QLTV)",
+  "dbName": "QLTV",
+  "order": 2,
+  "testcases": [
+    { "id": "t-them", "name": "Thêm độc giả, sách Nguyen An và phiếu mượn" },
+    { "id": "t-doi", "name": "Trả sách, xóa phiếu, đổi tác giả và năm xuất bản" }
+  ],
+  "questions": [
+    {
+      "id": "tao-schema",
+      "title": "Tạo schema",
+      "points": 2,
+      "type": "schema",
+      "startFrom": "empty",
+      "content": "Tạo các quan hệ và khai báo khóa chính, khóa ngoại (kiểu dữ liệu xem ở thẻ **Lược đồ**)."
+    },
+    {
+      "id": "check-loai",
+      "title": "Ràng buộc LOAI",
+      "points": 1,
+      "type": "schema",
+      "startFrom": "setup",
+      "content": "Thêm ràng buộc thuộc tính **LOAI** của quan hệ **DOCGIA** chỉ nhận giá trị 'SV' hoặc 'GV'."
+    },
+    {
+      "id": "tang-soluong",
+      "title": "Tăng số lượng sách cũ",
+      "points": 1,
+      "type": "data",
+      "startFrom": "setup",
+      "content": "Tăng **SOLUONG** thêm 2 cho các sách xuất bản trước năm 2019."
+    },
+    {
+      "id": "sach-nguyen-an",
+      "title": "Sách của Nguyen An",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "content": "In ra **MASACH**, **TENSACH** của các sách do tác giả \"Nguyen An\" viết."
+    },
+    {
+      "id": "dang-muon",
+      "title": "Độc giả đang mượn sách",
+      "points": 1,
+      "type": "query",
+      "startFrom": "setup",
+      "content": "Tìm các độc giả (**MADG**, **HOTEN**) đang mượn sách chưa trả (mỗi độc giả chỉ xuất hiện một lần)."
+    },
+    {
+      "id": "so-lan-muon",
+      "title": "Số lần mượn mỗi đầu sách",
+      "points": 2,
+      "type": "query",
+      "startFrom": "setup",
+      "orderMatters": true,
+      "content": "Với mỗi đầu sách, in ra **MASACH**, **TENSACH** và số lần được mượn, đặt tên cột là **SOLANMUON** (sách chưa được mượn có SOLANMUON bằng 0). Sắp xếp giảm dần theo SOLANMUON, nếu bằng nhau thì tăng dần theo MASACH."
+    },
+    {
+      "id": "muon-het-nguyen-an",
+      "title": "Mượn tất cả sách của Nguyen An",
+      "points": 2,
+      "type": "query",
+      "startFrom": "setup",
+      "content": "Tìm các độc giả (**MADG**, **HOTEN**) đã mượn tất cả các đầu sách của tác giả \"Nguyen An\"."
+    }
+  ]
+}
