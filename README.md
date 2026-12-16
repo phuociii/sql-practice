@@ -28,6 +28,39 @@ Mở <http://localhost:5173>.
 - `npm run db:down` tắt SQL Server.
 - Cách khác: chạy `npm run build` một lần, sau đó dùng `npm start` rồi mở <http://localhost:3001> (không cần Vite).
 
+## Chạy ngầm, không cần mở Terminal (khuyên dùng)
+
+Cài một lần, từ đó web luôn chạy ở <http://localhost:3001>, tự bật mỗi khi đăng nhập máy:
+
+1. **Không để dự án trong Downloads, Desktop hoặc Documents**: macOS chặn chương trình chạy ngầm đọc các thư mục này. Chuyển ra thư mục nhà:
+   ```bash
+   mv ~/Downloads/sql-practice-main ~/sql-practice
+   cd ~/sql-practice
+   ```
+2. Cho SQL Server tự bật cùng máy:
+   - **OrbStack**: Settings → bật "Start at login".
+   - **Docker Desktop**: Settings → General → bật "Start Docker Desktop when you sign in".
+
+   Container SQL Server đã được cấu hình tự chạy lại mỗi khi Docker bật.
+3. Cài dịch vụ:
+   ```bash
+   npm run db:up            # chỉ cần nếu chưa từng chạy
+   npm run service:install
+   ```
+4. Mở <http://localhost:3001>. Trong Safari, chọn **File → Add to Dock** để có biểu tượng mở như app.
+
+Các lệnh khác:
+
+| Lệnh | Việc |
+|---|---|
+| `npm run service:status` | Xem web và SQL Server có đang chạy không |
+| `npm run service:restart` | Khởi động lại server |
+| `npm run service:logs` | Xem log khi có lỗi |
+| `npm run service:install` | Chạy lại sau mỗi lần tải code mới (build lại giao diện) |
+| `npm run service:uninstall` | Gỡ dịch vụ (đề và bài làm vẫn còn) |
+
+Thêm đề bằng skill hoặc trang Soạn đề không cần khởi động lại: server đọc đề mới ngay.
+
 ## Cách dùng
 
 - **Trang chủ** liệt kê các đề. Có sẵn một đề mẫu *Quản lý bán hàng (QLBH)* gồm 8 câu.
@@ -65,7 +98,7 @@ Bấm **Kiểm tra đề** để chạy thử toàn bộ đáp án trên mọi b
 
 ## Soạn đề tự động từ file PDF (Claude Code)
 
-Repo có sẵn skill `soan-de` cho Claude Code. Mở Claude Code trong thư mục dự án, gõ `/soan-de` rồi đính kèm (hoặc đưa đường dẫn) file PDF bài tập. Claude sẽ:
+Repo có sẵn skill `soan-de` cho Claude Code. Mở Claude Code trong thư mục dự án (trong Terminal: `cd` vào thư mục rồi gõ `claude`; hoặc trong app Claude desktop: mục **Code**, chọn thư mục dự án), gõ `/soan-de` rồi đính kèm (hoặc đưa đường dẫn) file PDF bài tập. Claude sẽ:
 
 1. Đọc lược đồ, dữ liệu và câu hỏi trong PDF.
 2. Viết bản nháp trong `drafts/<id>/`: `setup.sql`, mô tả, đáp án từng câu, bộ test ẩn.

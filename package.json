@@ -12,7 +12,12 @@
     "start": "node server/index.js",
     "test": "node --test test/*.test.js",
     "check-set": "node scripts/check-set.mjs",
-    "build-set": "node scripts/build-set.mjs"
+    "build-set": "node scripts/build-set.mjs",
+    "service:install": "node scripts/service.mjs install",
+    "service:uninstall": "node scripts/service.mjs uninstall",
+    "service:restart": "node scripts/service.mjs restart",
+    "service:status": "node scripts/service.mjs status",
+    "service:logs": "node scripts/service.mjs logs"
   },
   "dependencies": {
     "express": "^5.1.0",
